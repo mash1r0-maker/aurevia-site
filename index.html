@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101725">
+  <title>AUREVIA | Create Beyond.</title>
+  <meta name="description" content="AUREVIA — Technology & Creative. 技術と創造力で、可能性のその先へ。">
+  <style>
+    :root {
+      --midnight:#101725; --navy:#182438; --white:#F5F7FA; --red:#E94B55;
+      --slate:#718096; --blue:#EAF0F8; --muted:#AAB4C3; --line:rgba(255,255,255,.12);
+      --panel:rgba(255,255,255,.055); --shadow:0 24px 70px rgba(0,0,0,.28);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:86px}
+    body{margin:0;background:var(--midnight);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.7}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    .wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+    .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:800}
+    .section{padding:104px 0}
+    .section-head{max-width:680px;margin-bottom:38px}
+    .section-head h2{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:12px 0}
+    .section-head p{color:var(--muted);margin:0}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:999px;padding:13px 22px;font-weight:750;transition:.2s}
+    .btn-primary{background:var(--red);color:white}
+    .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .btn-ghost{border-color:rgba(255,255,255,.24);color:var(--white);background:transparent}
+    .btn-ghost:hover{background:rgba(255,255,255,.08)}
+    .site-header{position:sticky;top:0;z-index:20;background:rgba(16,23,37,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-size:1.3rem;font-weight:900;letter-spacing:.13em}
+    .brand span{color:var(--red)}
+    .nav-links{display:flex;gap:26px;align-items:center;font-size:.86rem;color:#D7DDE6}
+    .nav-links a:hover{color:white}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 12px}
+    .hero{min-height:680px;display:grid;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 35%,rgba(233,75,85,.16),transparent 35%),linear-gradient(135deg,#101725 0%,#142238 100%)}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.08);transform:rotate(35deg);pointer-events:none}
+    .hero:before{width:520px;height:520px;right:2%;top:7%;border-radius:42px}
+    .hero:after{width:370px;height:370px;right:8%;top:18%;border-radius:32px}
+    .hero-inner{position:relative;z-index:1;padding:90px 0}
+    .hero h1{font-size:clamp(3.2rem,9vw,7.4rem);line-height:.98;letter-spacing:-.065em;margin:22px 0}
+    .hero h1 span{color:var(--red)}
+    .hero-copy{font-size:1.05rem;color:#C2CBD8;max-width:570px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .hero-foot{margin-top:68px;display:flex;gap:34px;flex-wrap:wrap;color:#8794A8;font-size:.72rem;letter-spacing:.18em}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}
+    .about-card{padding:34px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border-radius:24px;box-shadow:var(--shadow)}
+    .about-card .big{font-size:clamp(2rem,5vw,3.8rem);line-height:1.12;font-weight:850;letter-spacing:-.04em}
+    .about-card .big span{color:var(--red)}
+    .body-copy{color:var(--muted)}
+    .service-grid,.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service-card,.project-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:25px;transition:.22s}
+    .service-card:hover,.project-card:hover{transform:translateY(-5px);border-color:rgba(233,75,85,.55);background:rgba(255,255,255,.075)}
+    .service-icon{width:44px;height:44px;border-radius:13px;background:rgba(233,75,85,.13);display:grid;place-items:center;color:var(--red);font-weight:900;font-size:1.2rem}
+    .service-card h3,.project-card h3{margin:18px 0 8px}
+    .service-card p,.project-card p{color:var(--muted);font-size:.9rem;margin:0}
+    .portfolio-tools{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 24px}
+    .filter-btn{border:1px solid var(--line);background:transparent;color:#BFC8D5;border-radius:999px;padding:8px 15px;font-size:.8rem}
+    .filter-btn.active,.filter-btn:hover{background:var(--red);border-color:var(--red);color:white}
+    .project-card{padding:0;overflow:hidden;cursor:pointer}
+    .project-top{height:135px;background:linear-gradient(135deg,#1B2B42,#26364D);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .project-top:before{content:"";width:160px;height:160px;border:1px solid rgba(255,255,255,.13);border-radius:30px;transform:rotate(35deg);position:absolute}
+    .project-mark{font-size:1.4rem;font-weight:900;letter-spacing:.15em;color:rgba(255,255,255,.86);z-index:1}
+    .project-content{padding:22px}
+    .project-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#9BA8BA;font-size:.7rem;letter-spacing:.08em}
+    .status{border-radius:999px;padding:4px 9px;font-size:.65rem;font-weight:800;letter-spacing:.08em}
+    .status-demo{background:rgba(233,75,85,.16);color:#FF8990}
+    .status-planned{background:rgba(113,128,150,.2);color:#C0CAD8}
+    .project-more{display:inline-block;margin-top:16px;color:#FF7A82;font-size:.82rem;font-weight:800}
+    .vision{background:linear-gradient(135deg,#17263B,#101725);border-block:1px solid var(--line)}
+    .vision-quote{font-size:clamp(2rem,5vw,4rem);line-height:1.2;font-weight:850;letter-spacing:-.04em;max-width:850px}
+    .vision-quote span{color:var(--red)}
+    .contact-panel{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;background:var(--blue);color:var(--midnight);border-radius:26px;padding:clamp(24px,5vw,48px)}
+    .contact-panel .eyebrow{color:#C63743}
+    .contact-panel p{color:#536174}
+    .form-field{display:grid;gap:7px;margin-bottom:14px}
+    .form-field label{font-size:.8rem;font-weight:750}
+    .form-field input,.form-field textarea{width:100%;border:1px solid #D4DCE7;border-radius:11px;padding:12px 14px;background:white;color:#182438;outline:none}
+    .form-field input:focus,.form-field textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(233,75,85,.12)}
+    .form-field textarea{min-height:115px;resize:vertical}
+    .form-note{font-size:.75rem;color:#66758A;margin-top:10px}
+    .site-footer{padding:34px 0;border-top:1px solid var(--line);color:#8794A8;font-size:.8rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s,transform .65s}
+    .reveal.visible{opacity:1;transform:none}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+    .modal-backdrop.open{display:flex}
+    .modal{width:min(620px,100%);background:#182438;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow);max-height:85vh;overflow:auto}
+    .modal-head{display:flex;justify-content:space-between;gap:18px;align-items:start}
+    .icon-btn{background:rgba(255,255,255,.08);border:1px solid var(--line);color:white;border-radius:10px;padding:7px 11px}
+    .modal p{color:var(--muted)}
+    .admin-area{padding:70px 0 100px;min-height:80vh;background:#0C1320}
+    .admin-shell{max-width:1000px;margin:auto}
+    .admin-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+    .admin-card{background:#172438;border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:18px}
+    .admin-card h2,.admin-card h3{margin-top:0}
+    .admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .stat{padding:18px;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:14px}
+    .stat strong{display:block;font-size:1.8rem}
+    .stat span{font-size:.75rem;color:var(--muted)}
+    .admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .admin-input{width:100%;background:#101A2A;border:1px solid #34445B;color:white;border-radius:10px;padding:11px 12px}
+    .admin-input:focus{outline:1px solid var(--red)}
+    .admin-field{display:grid;gap:6px;margin-bottom:12px;font-size:.8rem;color:#C5CFDD}
+    .admin-field.full{grid-column:1/-1}
+    .admin-list{display:grid;gap:10px}
+    .admin-item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:12px}
+    .admin-item small{display:block;color:var(--muted)}
+    .admin-actions{display:flex;gap:7px;flex-wrap:wrap}
+    .btn-small{padding:7px 12px;font-size:.78rem}
+    .btn-danger{background:#7D2932;color:white}
+    .notice{padding:12px 14px;border-radius:12px;background:rgba(233,75,85,.1);border:1px solid rgba(233,75,85,.3);color:#FFC2C6;font-size:.85rem;margin:12px 0}
+    .success{background:rgba(48,150,105,.12);border-color:rgba(48,150,105,.35);color:#A8E6C9}
+    .muted{color:var(--muted)}
+    .hidden{display:none!important}
+    .login-box{max-width:430px;margin:50px auto}
+    .login-box input{margin-bottom:12px}
+    .empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+    @media(max-width:800px){
+      .nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:#101725;padding:20px 24px 24px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+      .nav-links.open{display:flex}.menu-btn{display:block}
+      .hero{min-height:610px}.hero:before{right:-260px}.hero:after{right:-200px}
+      .grid-2,.contact-panel{grid-template-columns:1fr}
+      .service-grid,.project-grid{grid-template-columns:repeat(2,1fr)}
+      .section{padding:78px 0}
+    }
+    @media(max-width:540px){
+      .wrap{width:min(100% - 32px,1120px)}
+      .service-grid,.project-grid,.admin-grid,.admin-form-grid{grid-template-columns:1fr}
+      .hero h1{font-size:3.4rem}.hero-foot{gap:15px}
+      .admin-item{align-items:flex-start;flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap nav">
+      <a class="brand" href="#home">AURE<span>V</span>IA</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#projects">PROJECTS</a><a href="#vision">VISION</a><a href="#contact">CONTACT</a>
+        <a href="#admin" id="adminNavLink">ADMIN</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="メニュー">MENU</button>
+    </div>
+  </header>
+
+  <main id="publicSite">
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <div class="eyebrow">Technology &amp; Creative</div>
+        <h1>CREATE<br>BEY<span>OND.</span></h1>
+        <p class="hero-copy">技術と創造力で、可能性のその先へ。<br>AUREVIAは、AI・ソフトウェア・デザインを通じて、新しい価値を形にするテクノロジーブランドです。</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#projects">EXPLORE PROJECTS <span>↗</span></a><a class="btn btn-ghost" href="#about">DISCOVER AUREVIA</a></div>
+        <div class="hero-foot"><span>AI &amp; TECHNOLOGY</span><span>SOFTWARE DEVELOPMENT</span><span>CREATIVE DESIGN</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap grid-2">
+        <div class="section-head reveal"><div class="eyebrow">01 / About</div><h2>Ideas become<br>possibilities.</h2><p>アイデアを、使える技術へ。想像を、目に見える体験へ。</p></div>
+        <div class="about-card reveal"><div class="big">Technology<br>meets <span>Creativity.</span></div><p class="body-copy">AUREVIAは、AI活用・Web開発・デザイン・自動化を組み合わせ、課題解決につながるデジタル体験を追求します。小さな試作から、未来につながるプロジェクトまで。</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="services" style="background:#131E2F">
+      <div class="wrap">
+        <div class="section-head reveal"><div class="eyebrow">02 / Services</div><h2>What we create.</h2><p>現在の試作・学習領域と、将来取り組みたい領域を含むサービス構想です。</p></div>
+        <div class="service-grid">
+          <article class="service-card reveal"><div class="service-icon">AI</div><h3>AUREVIA AI</h3><p>AIを活用したアシスタント、学習支援、業務効率化の仕組みを企画・試作します。</p></article>
+          <article class="service-card reveal"><div class="service-icon">⌘</div><h3>AUREVIA SOFTWARE</h3><p>使いやすさと機能性を両立したWebアプリやソフトウェアを開発します。</p></article>
+          <article class="service-card reveal"><div class="service-icon">✦</div><h3>AUREVIA CREATIVE</h3><p>ブランド、UI、ビジュアルなど、デジタル体験のデザインを追求します。</p></article>
+          <article class="service-card reveal"><div class="service-icon">SYS</div><h3>AUREVIA SYSTEMS</h3><p>データ連携や自動化など、日々の作業を支えるシステムを構想します。</p></article>
+          <article class="service-card reveal"><div class="service-icon">◇</div><h3>AUREVIA INTERACTIVE</h3><p>ゲームやインタラクティブコンテンツなど、参加できる体験を創造します。</p></article>
+          <article class="service-card reveal"><div class="service-icon">∞</div><h3>BEYOND THE LIMIT</h3><p>分野を越えて学び、試し、改善する。新しい可能性を探り続けます。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-head reveal"><div class="eyebrow">03 / Projects</div><h2>Selected projects.</h2><p>構想・開発中のプロジェクトを紹介します。カードをタップすると詳細を確認できます。</p></div>
+        <div class="portfolio-tools" id="filters">
+          <button class="filter-btn active" data-filter="ALL">ALL</button>
+          <button class="filter-btn" data-filter="AI">AI</button>
+          <button class="filter-btn" data-filter="SOFTWARE">SOFTWARE</button>
+          <button class="filter-btn" data-filter="CREATIVE">CREATIVE</button>
+          <button class="filter-btn" data-filter="INTERACTIVE">INTERACTIVE</button>
+        </div>
+        <div class="project-grid" id="projectGrid"></div>
+        <p class="form-note" id="projectSourceNote"></p>
+      </div>
+    </section>
+
+    <section class="section vision" id="vision">
+      <div class="wrap reveal"><div class="eyebrow">04 / Vision</div><p class="vision-quote">不可能を、可能性に変える。<br><span>Create Beyond.</span></p><p class="body-copy">今ある技術の先へ。まだ形になっていないアイデアの先へ。AUREVIAは学びと挑戦を重ね、未来の選択肢を広げます。</p></div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="contact-panel reveal">
+          <div><div class="eyebrow">05 / Contact</div><h2 style="font-size:2.4rem;line-height:1.15">Let's create<br>something new.</h2><p>プロジェクトやアイデアについてのメッセージ欄です。</p><p class="form-note">現在このフォームはデモ表示のみです。入力内容は送信・保存されません。</p></div>
+          <form id="contactForm">
+            <div class="form-field"><label for="contactName">NAME</label><input id="contactName" required maxlength="60" placeholder="お名前"></div>
+            <div class="form-field"><label for="contactEmail">EMAIL</label><input id="contactEmail" type="email" required maxlength="120" placeholder="メールアドレス"></div>
+            <div class="form-field"><label for="contactMessage">MESSAGE</label><textarea id="contactMessage" required maxlength="1000" placeholder="メッセージ"></textarea></div>
+            <button class="btn btn-primary" type="submit">確認する <span>→</span></button>
+            <p class="form-note">※デモ用フォームです。個人情報や実際の連絡先は入力しないでください。</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="admin-area hidden" id="admin">
+    <div class="wrap admin-shell">
+      <div class="admin-top"><div><div class="eyebrow">AUREVIA / CONTROL CENTER</div><h1 style="margin:5px 0">Admin Dashboard</h1><p class="muted" style="margin:0">プロジェクト情報の管理</p></div><div><button class="btn btn-ghost btn-small" id="backToSite">サイトへ戻る</button><button class="btn btn-danger btn-small hidden" id="logoutBtn">ログアウト</button></div></div>
+      <div id="setupNotice" class="notice hidden">Firebaseの設定が未完了です。HTML内の「FIREBASE CONFIGURATION」欄を入力すると、クラウド管理を有効にできます。</div>
+      <div id="loginPanel" class="admin-card login-box">
+        <h2>管理者ログイン</h2><p class="muted">登録済みのメールアドレスとパスワードでログインしてください。</p>
+        <input class="admin-input" id="loginEmail" type="email" autocomplete="username" placeholder="メールアドレス">
+        <input class="admin-input" id="loginPassword" type="password" autocomplete="current-password" placeholder="パスワード">
+        <button class="btn btn-primary" id="loginBtn" style="width:100%">ログイン</button>
+        <p id="loginMessage" class="form-note" role="status"></p>
+        <p class="form-note">管理者UIDが一致するアカウントのみ利用できます。</p>
+      </div>
+      <div id="dashboardPanel" class="hidden">
+        <div class="admin-card"><div class="admin-grid">
+          <div class="stat"><strong id="statTotal">0</strong><span>TOTAL PROJECTS</span></div>
+          <div class="stat"><strong id="statDemo">0</strong><span>DEMO</span></div>
+          <div class="stat"><strong id="statPlanned">0</strong><span>PLANNED</span></div>
+        </div><p class="form-note" id="cloudStatus">クラウド接続状態を確認中…</p></div>
+        <div class="admin-card">
+          <h2 id="editorTitle">プロジェクトを追加</h2>
+          <form id="projectForm">
+            <input type="hidden" id="editId">
+            <div class="admin-form-grid">
+              <label class="admin-field">タイトル<input class="admin-input" id="projectTitle" required maxlength="80"></label>
+              <label class="admin-field">カテゴリー<select class="admin-input" id="projectCategory"><option>AI</option><option>SOFTWARE</option><option>CREATIVE</option><option>INTERACTIVE</option></select></label>
+              <label class="admin-field">ステータス<select class="admin-input" id="projectStatus"><option>DEMO</option><option>PLANNED</option></select></label>
+              <label class="admin-field">技術<input class="admin-input" id="projectTechnology" maxlength="120" placeholder="HTML / CSS / JavaScript"></label>
+              <label class="admin-field full">概要<input class="admin-input" id="projectSummary" required maxlength="180"></label>
+              <label class="admin-field full">詳細説明<textarea class="admin-input" id="projectDescription" rows="4" maxlength="1200"></textarea></label>
+            </div>
+            <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn btn-primary" type="submit" id="saveProjectBtn">クラウドに保存</button><button class="btn btn-ghost btn-small hidden" type="button" id="cancelEditBtn">編集をキャンセル</button></div>
+            <p class="form-note" id="saveMessage" role="status"></p>
+          </form>
+        </div>
+        <div class="admin-card"><h2>プロジェクト一覧</h2><div class="admin-list" id="adminProjectList"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal"><div class="modal-head"><div><div class="eyebrow" id="modalCategory">PROJECT</div><h2 id="modalTitle" style="margin:7px 0"></h2></div><button class="icon-btn" id="closeModal" aria-label="閉じる">✕</button></div><p id="modalSummary"></p><div id="modalDescription" class="body-copy"></div><p class="form-note" id="modalTech"></p></div>
+  </div>
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="modal"><div class="modal-head"><h2 id="contactModalTitle">入力内容の確認</h2><button class="icon-btn" id="closeContactModal">✕</button></div><p id="contactPreview"></p><p class="notice">これはデモです。メッセージは送信・保存されません。</p><button class="btn btn-primary" id="finishContact">閉じる</button></div>
+  </div>
+
+  <!-- Firebase compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+  <script>
+    /* =========================================================
+       FIREBASE CONFIGURATION
+       Firebase Console > Project settings > Your apps > Config
+       の値をそのままコピーしてください。
+       ========================================================= */
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCONwYDspKnni7-Je2ppKGF4H3t-Vg1Ke8",
+  authDomain: "aurevia-d0875.firebaseapp.com",
+  projectId: "aurevia-d0875",
+  storageBucket: "aurevia-d0875.firebasestorage.app",
+  messagingSenderId: "41394065450",
+  appId: "1:41394065450:web:cbc16fa76724d38a8c3353"
+    };
+
+    /* Firestore Rulesに設定した管理者UIDと同じ値を入力 */
+    const ADMIN_UID = "Dr6Er4PfVUfQFys2i6xK8L8s9Pi1";
+
+    const DEFAULT_PROJECTS = [
+      {id:1,title:"AUREVIA Official Website",category:"CREATIVE",status:"DEMO",summary:"AUREVIAのブランドサイト。",description:"ブランドの世界観とプロジェクトを紹介する公式Webサイト。",technology:"HTML / CSS / JavaScript",date:"2026-12-03"},
+      {id:2,title:"Business Management System",category:"SOFTWARE",status:"PLANNED",summary:"チームや小規模組織の管理を支援するシステム。",description:"タスクや情報を整理し、日々の運営を効率化するためのシステム構想。",technology:"Web App / Database",date:"2026-12-03"},
+      {id:3,title:"AI Assistant",category:"AI",status:"PLANNED",summary:"日常の作業や学習を支援するAIアシスタント。",description:"AIを活用して、情報整理やアイデア創出をサポートするプロジェクト。",technology:"AI / JavaScript",date:"2026-12-03"},
+      {id:4,title:"Creative Studio",category:"CREATIVE",status:"PLANNED",summary:"デザイン制作を支援するクリエイティブ環境。",description:"ブランドやUIなどのビジュアル制作を支援する構想。",technology:"Design / Web",date:"2026-12-03"},
+      {id:5,title:"Interactive Game",category:"INTERACTIVE",status:"PLANNED",summary:"ブラウザで遊べるインタラクティブ体験。",description:"ゲーム性とWeb技術を組み合わせたインタラクティブ作品。",technology:"JavaScript / Canvas",date:"2026-12-03"}
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    let projects = [...DEFAULT_PROJECTS];
+    let db = null, auth = null, unsubscribeProjects = null, currentUser = null;
+    let firebaseReady = false, isAdmin = false, activeFilter = "ALL";
+
+    function isConfigured() {
+      const required = ["apiKey","authDomain","projectId","storageBucket","messagingSenderId","appId"];
+      return required.every(key => {
+        const value = FIREBASE_CONFIG[key];
+        return typeof value === "string" && value.trim() && !value.includes("ここに");
+      }) && ADMIN_UID.trim() && !ADMIN_UID.includes("ここに");
+    }
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    }
+    function showMessage(element, message, success=false) {
+      element.textContent = message;
+      element.classList.toggle("success", success);
+    }
+    function sortedProjects(items) {
+      return [...items].sort((a,b) => Number(a.id || 0) - Number(b.id || 0));
+    }
+    function renderProjects() {
+      const shown = projects.filter(p => activeFilter === "ALL" || p.category === activeFilter);
+      $("projectGrid").innerHTML = shown.length ? shown.map(p => `
+        <article class="project-card reveal visible" tabindex="0" role="button" data-project-id="${escapeHTML(p.id)}" aria-label="詳細: ${escapeHTML(p.title)}">
+          <div class="project-top"><div class="project-mark">AUREVIA</div></div>
+          <div class="project-content">
+            <div class="project-meta"><span>${escapeHTML(p.category)}</span><span class="status ${p.status === "DEMO" ? "status-demo" : "status-planned"}">${escapeHTML(p.status)}</span></div>
+            <h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.summary)}</p><span class="project-more">VIEW DETAILS ↗</span>
+          </div>
+        </article>`).join("") : '<div class="empty">このカテゴリーのプロジェクトはまだありません。</div>';
+      $("projectSourceNote").textContent = firebaseReady ? "PROJECT DATA / FIRESTORE" : "SAMPLE DATA / Firebase設定後にクラウド連携できます";
+      document.querySelectorAll("[data-project-id]").forEach(card => {
+        const open = () => openProject(card.dataset.projectId);
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " ") {e.preventDefault();open();} });
+      });
+    }
+    function openProject(id) {
+      const p = projects.find(item => String(item.id) === String(id));
+      if (!p) return;
+      $("modalCategory").textContent = `${p.category} / ${p.status}`;
+      $("modalTitle").textContent = p.title || "";
+      $("modalSummary").textContent = p.summary || "";
+      $("modalDescription").textContent = p.description || "詳細は準備中です。";
+      $("modalTech").textContent = p.technology ? `TECHNOLOGY: ${p.technology}` : "";
+      $("projectModal").classList.add("open");
+    }
+    function renderAdminList() {
+      $("statTotal").textContent = projects.length;
+      $("statDemo").textContent = projects.filter(p => p.status === "DEMO").length;
+      $("statPlanned").textContent = projects.filter(p => p.status === "PLANNED").length;
+      $("adminProjectList").innerHTML = projects.length ? sortedProjects(projects).map(p => `
+        <div class="admin-item"><div><strong>${escapeHTML(p.title)}</strong><small>${escapeHTML(p.category)} · ${escapeHTML(p.status)}</small></div>
+        <div class="admin-actions"><button class="btn btn-ghost btn-small" data-edit="${escapeHTML(p.id)}">編集</button><button class="btn btn-danger btn-small" data-delete="${escapeHTML(p.id)}">削除</button></div></div>`).join("") : '<div class="empty">プロジェクトがありません。</div>';
+      document.querySelectorAll("[data-edit]").forEach(btn => btn.addEventListener("click", () => editProject(btn.dataset.edit)));
+      document.querySelectorAll("[data-delete]").forEach(btn => btn.addEventListener("click", () => deleteProject(btn.dataset.delete)));
+    }
+    function refreshViews() { projects = sortedProjects(projects); renderProjects(); if(isAdmin) renderAdminList(); }
+    function showAdminPage() {
+      $("publicSite").classList.add("hidden");
+      $("admin").classList.remove("hidden");
+      window.scrollTo(0,0);
+    }
+    function showPublicPage() {
+      $("admin").classList.add("hidden");
+      $("publicSite").classList.remove("hidden");
+      window.scrollTo(0,0);
+    }
+    function resetEditor() {
+      $("projectForm").reset(); $("editId").value = "";
+      $("editorTitle").textContent = "プロジェクトを追加";
+      $("saveProjectBtn").textContent = "クラウドに保存";
+      $("cancelEditBtn").classList.add("hidden");
+      showMessage($("saveMessage"), "");
+    }
+    function editProject(id) {
+      const p = projects.find(item => String(item.id) === String(id));
+      if (!p) return;
+      $("editId").value = p.id; $("projectTitle").value = p.title || "";
+      $("projectCategory").value = p.category || "AI"; $("projectStatus").value = p.status || "PLANNED";
+      $("projectTechnology").value = p.technology || ""; $("projectSummary").value = p.summary || "";
+      $("projectDescription").value = p.description || "";
+      $("editorTitle").textContent = "プロジェクトを編集";
+      $("saveProjectBtn").textContent = "変更を保存"; $("cancelEditBtn").classList.remove("hidden");
+      $("projectForm").scrollIntoView({behavior:"smooth",block:"center"});
+    }
+    async function deleteProject(id) {
+      if (!isAdmin || !db) return;
+      const p = projects.find(item => String(item.id) === String(id));
+      if (!p || !confirm(`「${p.title}」を削除しますか？`)) return;
+      try {
+        await db.collection("projects").doc(String(id)).delete();
+        showMessage($("saveMessage"), "削除しました。", true);
+      } catch (error) {
+        showMessage($("saveMessage"), `削除できませんでした: ${error.message}`);
+      }
+    }
+    function startProjectListener() {
+      if (unsubscribeProjects) unsubscribeProjects();
+      unsubscribeProjects = db.collection("projects").onSnapshot(snapshot => {
+        if (snapshot.empty) {
+          projects = [...DEFAULT_PROJECTS];
+          $("cloudStatus").textContent = "Firestore接続済み。projectsコレクションは空のため、サンプル表示中です。追加したデータはクラウドに保存されます。";
+        } else {
+          projects = snapshot.docs.map(doc => ({...doc.data(), id: doc.data().id ?? doc.id}));
+          $("cloudStatus").textContent = "Firestore接続済み · リアルタイム同期中";
+        }
+        refreshViews();
+      }, error => {
+        $("cloudStatus").textContent = `Firestore読み込みエラー: ${error.message}`;
+      });
+    }
+    async function handleLogin() {
+      if (!firebaseReady) return;
+      const email = $("loginEmail").value.trim(), password = $("loginPassword").value;
+      if (!email || !password) { showMessage($("loginMessage"), "メールアドレスとパスワードを入力してください。"); return; }
+      $("loginBtn").disabled = true; $("loginMessage").textContent = "ログイン中…";
+      try {
+        const credential = await auth.signInWithEmailAndPassword(email,password);
+        if (credential.user.uid !== ADMIN_UID) {
+          await auth.signOut();
+          showMessage($("loginMessage"), "このアカウントには管理者権限がありません。");
+        }
+      } catch (error) {
+        showMessage($("loginMessage"), `ログインできませんでした: ${error.message}`);
+      } finally { $("loginBtn").disabled = false; }
+    }
+    function onAuthChanged(user) {
+      currentUser = user;
+      if (user && user.uid === ADMIN_UID) {
+        isAdmin = true;
+        $("loginPanel").classList.add("hidden"); $("dashboardPanel").classList.remove("hidden");
+        $("logoutBtn").classList.remove("hidden");
+        $("cloudStatus").textContent = "管理者として認証済み。Firestoreへ接続しています…";
+        startProjectListener();
+      } else {
+        isAdmin = false;
+        if (unsubscribeProjects) { unsubscribeProjects(); unsubscribeProjects = null; }
+        $("dashboardPanel").classList.add("hidden"); $("loginPanel").classList.remove("hidden");
+        $("logoutBtn").classList.add("hidden");
+        if (user && user.uid !== ADMIN_UID) {
+          showMessage($("loginMessage"), "管理者UIDが一致しないため、ログアウトしました。");
+          auth.signOut();
+        }
+      }
+    }
+
+    // Initial setup
+    if (isConfigured() && window.firebase) {
+      try {
+        firebase.initializeApp(FIREBASE_CONFIG);
+        auth = firebase.auth(); db = firebase.firestore(); firebaseReady = true;
+        auth.onAuthStateChanged(onAuthChanged);
+      } catch (error) {
+        $("setupNotice").classList.remove("hidden");
+        $("setupNotice").textContent = `Firebase初期化エラー: ${error.message}`;
+      }
+    } else {
+      $("setupNotice").classList.remove("hidden");
+      $("loginBtn").disabled = true;
+      $("loginMessage").textContent = "Firebase設定を入力するとログインできます。";
+    }
+
+    // Navigation and UI events
+    $("menuBtn").addEventListener("click", () => $("navLinks").classList.toggle("open"));
+    $("navLinks").querySelectorAll("a").forEach(a => a.addEventListener("click", () => $("navLinks").classList.remove("open")));
+    $("adminNavLink").addEventListener("click", e => { e.preventDefault(); showAdminPage(); });
+    $("backToSite").addEventListener("click", showPublicPage);
+    $("loginBtn").addEventListener("click", handleLogin);
+    $("loginPassword").addEventListener("keydown", e => { if(e.key === "Enter") handleLogin(); });
+    $("logoutBtn").addEventListener("click", async () => { if(auth) await auth.signOut(); resetEditor(); });
+    $("cancelEditBtn").addEventListener("click", resetEditor);
+    $("filters").addEventListener("click", e => {
+      const btn = e.target.closest("[data-filter]"); if(!btn) return;
+      activeFilter = btn.dataset.filter;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active",b === btn));
+      renderProjects();
+    });
+    $("projectForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!isAdmin || !db) { showMessage($("saveMessage"), "管理者としてログインしてください。"); return; }
+      const existingId = $("editId").value;
+      const id = existingId || String(Date.now());
+      const data = {
+        id: Number(id) || id,
+        title: $("projectTitle").value.trim(),
+        category: $("projectCategory").value,
+        status: $("projectStatus").value,
+        technology: $("projectTechnology").value.trim(),
+        summary: $("projectSummary").value.trim(),
+        description: $("projectDescription").value.trim(),
+        date: new Date().toISOString().slice(0,10)
+      };
+      $("saveProjectBtn").disabled = true;
+      try {
+        await db.collection("projects").doc(String(id)).set(data,{merge:true});
+        showMessage($("saveMessage"), "Firestoreに保存しました。", true);
+        resetEditor();
+      } catch (error) {
+        showMessage($("saveMessage"), `保存できませんでした: ${error.message}`);
+      } finally { $("saveProjectBtn").disabled = false; }
+    });
+    $("closeModal").addEventListener("click", () => $("projectModal").classList.remove("open"));
+    $("projectModal").addEventListener("click", e => { if(e.target === $("projectModal")) $("projectModal").classList.remove("open"); });
+    $("contactForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = $("contactName").value.trim();
+      const email = $("contactEmail").value.trim();
+      const message = $("contactMessage").value.trim();
+      $("contactPreview").textContent = `NAME: ${name} / EMAIL: ${email} / MESSAGE: ${message}`;
+      $("contactModal").classList.add("open");
+    });
+    function closeContact() { $("contactModal").classList.remove("open"); $("contactForm").reset(); }
+    $("closeContactModal").addEventListener("click", closeContact);
+    $("finishContact").addEventListener("click", closeContact);
+    $("contactModal").addEventListener("click", e => { if(e.target === $("contactModal")) closeContact(); });
+    document.addEventListener("keydown", e => { if(e.key === "Escape") { $("projectModal").classList.remove("open"); $("contactModal").classList.remove("open"); } });
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); } }),{threshold:.12});
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    renderProjects();
+  </script>
+</body>
+</html>
